@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import Link from "next/link";
+import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/site/header";
 import { JsonLd } from "@/components/site/jsonld";
@@ -161,6 +162,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        {/* Látogatásmérés (MM Digital Web Manager): süti és személyes adat nélkül, napi forgó azonosítóval.
+            Ebből látszik a menedzserben, melyik blogcikket hányan olvassák, és hányan mennek tovább a weboldalra. */}
+        <Script src="https://adminsite.mmdigital.hu/analitika.js" data-kulcs="-Nw_pjC3heLf" strategy="afterInteractive" />
       </body>
     </html>
   );
