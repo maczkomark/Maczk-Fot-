@@ -133,4 +133,48 @@ body {
   .brand-chip {
     @apply text-[0.7rem] uppercase tracking-[0.25em] text-ink-400;
   }
+
+  /* Blogcikk törzse (a blog-robot HTML-je) — olvasható sorhossz, a márka betűivel */
+  .cikk {
+    @apply text-[1.0625rem] text-ink-600 leading-[1.75];
+  }
+  .cikk > * + * {
+    @apply mt-5;
+  }
+  .cikk h2 {
+    @apply font-display text-3xl md:text-4xl text-ink-800 leading-tight tracking-tight mt-14 mb-1;
+  }
+  .cikk h3 {
+    @apply font-display text-2xl text-ink-800 leading-snug tracking-tight mt-10 mb-1;
+  }
+  .cikk ul {
+    @apply list-disc pl-6 space-y-2;
+  }
+  .cikk ol {
+    @apply list-decimal pl-6 space-y-2;
+  }
+  .cikk li::marker {
+    @apply text-copper-600;
+  }
+  .cikk a {
+    @apply text-copper-600 underline underline-offset-4 decoration-copper-600/40 hover:decoration-copper-600;
+  }
+  .cikk strong {
+    @apply font-semibold text-ink-800;
+  }
+  .cikk blockquote {
+    @apply border-l-2 border-copper-400 pl-5 font-display italic text-xl text-ink-800;
+  }
+  .cikk table {
+    @apply w-full border-collapse text-sm;
+  }
+  .cikk th {
+    @apply text-left font-semibold text-ink-800 border-b border-cream-300 py-2 pr-4;
+  }
+  .cikk td {
+    @apply border-b border-cream-300 py-2 pr-4 align-top;
+  }
+  .cikk hr {
+    @apply border-cream-300 my-10;
+  }
 }

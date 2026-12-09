@@ -20,7 +20,11 @@ function hasImageHero(pathname: string) {
   return services.some((s) => pathname === `/${s.slug}` || pathname === `/${s.slug}/`);
 }
 
-export function Header() {
+/** A Blog menüpont csak akkor látszik, ha már van legalább egy cikk (a layout dönti el). */
+export function Header({ blog = false }: { blog?: boolean }) {
+  const links = blog
+    ? [...mainLinks.slice(0, -1), { href: "/blog", label: "Blog" }, ...mainLinks.slice(-1)]
+    : mainLinks;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -111,7 +115,7 @@ export function Header() {
                 )}
               </div>
 
-              {mainLinks.map((l) => (
+              {links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
@@ -185,7 +189,7 @@ export function Header() {
             </ul>
 
             <ul className="space-y-1 mb-10">
-              {mainLinks.map((l) => (
+              {links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}

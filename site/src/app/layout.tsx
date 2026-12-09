@@ -6,6 +6,7 @@ import { Header } from "@/components/site/header";
 import { JsonLd } from "@/components/site/jsonld";
 import { localBusinessLd } from "@/lib/seo";
 import { services, site } from "@/lib/site";
+import { cikkek } from "@/lib/blog";
 import { Instagram, Facebook, Mail, Phone } from "lucide-react";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
@@ -52,12 +53,16 @@ const legalLinks = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const year = new Date().getFullYear();
+  const vanBlog = cikkek().length > 0;
+  const oldalLinkek = vanBlog
+    ? [...legalLinks.slice(0, -1), { href: "/blog", label: "Blog" }, ...legalLinks.slice(-1)]
+    : legalLinks;
 
   return (
     <html lang="hu" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="bg-cream-100 text-ink-600 font-sans antialiased">
         <JsonLd data={localBusinessLd()} />
-        <Header />
+        <Header blog={vanBlog} />
 
         {children}
 
@@ -115,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li>
                     <Link href="/" className="text-cream-100/70 hover:text-cream-100 transition">Főoldal</Link>
                   </li>
-                  {legalLinks.map((l) => (
+                  {oldalLinkek.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href} className="text-cream-100/70 hover:text-cream-100 transition">
                         {l.label}
