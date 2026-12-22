@@ -10,7 +10,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    // A blog RSS-hírfolyamát a Google sitemapként is olvassa — az új cikkeket így hamarabb látja.
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/blog/feed.xml`],
     host: SITE_URL,
   };
 }

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: site.person }],
   creator: site.person,
-  alternates: { canonical: site.url },
+  alternates: { canonical: site.url, types: { "application/rss+xml": `${site.url.replace(/\/$/, "")}/blog/feed.xml` } },
   openGraph: {
     type: "website",
     locale: "hu_HU",
